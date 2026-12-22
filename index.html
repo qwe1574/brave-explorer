@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>المستكشف الشجاع</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3c72">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#1e3c72;color:#fff;touch-action:manipulation}
+#g{position:fixed;inset:0;transition:background .6s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.scr{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;position:relative}
+.big{font-size:22vh;line-height:1}
+.say{font-size:5.5vh;font-weight:700;max-width:82%;line-height:1.5;text-shadow:0 2px 6px #0006}
+.sm{font-size:3.6vh}
+.btn{border:0;border-radius:6vh;padding:2vh 6vw;font-size:6vh;font-weight:800;font-family:inherit;background:#ffd54a;color:#3b2a00;box-shadow:0 1vh 0 #b8860b}
+.btn:active{transform:translateY(.6vh);box-shadow:0 .4vh 0 #b8860b}
+.btn.soft{background:#ffffff33;color:#fff;box-shadow:none;font-size:3.6vh;padding:1.2vh 3vw}
+.stars{font-size:8vh;letter-spacing:1vh}
+.map{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center;max-width:96%}
+.lv{width:17vw;min-width:105px;background:#ffffff26;border-radius:3vh;padding:1.5vh;font-size:3.4vh;font-weight:700}
+.lv span{display:block;font-size:11vh}
+#bal{width:30vh;height:30vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9e,#e5383b);transition:transform 4s ease-in-out;box-shadow:0 0 6vh #ff6b6b88}
+.fear{position:absolute;left:4%;top:28%;font-size:22vh;transition:font-size .6s}
+.me{position:absolute;font-size:14vh;margin:-7vh 0 0 -7vh;transition:left .7s,top .7s}
+.stone{position:absolute;font-size:12vh;margin:-6vh 0 0 -6vh;animation:pop .6s infinite alternate}
+@keyframes pop{to{transform:scale(1.18)}}
+#rot{display:none}
+@media (orientation:portrait){#rot{display:flex;position:fixed;inset:0;background:#1e3c72;z-index:9;align-items:center;justify-content:center;font-size:7vw;text-align:center;padding:5vw}}
+</style></head><body><div id="rot">📱↔️<br>لف الموبايل بالعرض</div><div id="g"></div>
+<script>
+const $=id=>document.getElementById(id),g=$('g');
+const L=[
+{n:'الكهف المظلم',e:'🕳️',bg:'#1b1b2f,#3a2f5b',f:'👻',t:'قدامنا كهف مظلم. ممكن نخاف شوية، بس إنت مستكشف شجاع. نتنفس الأول!'},
+{n:'الجسر العالي',e:'🌉',bg:'#4b79a1,#283e51',f:'😱',t:'الجسر عالي أوي. هنمشي خطوة خطوة وبالراحة. نتنفس الأول!'},
+{n:'العاصفة',e:'⛈️',bg:'#2c3e50,#4ca1af',f:'⚡',t:'السما بترعد. الرعد صوت بس، وإنت أقوى منه. نتنفس الأول!'},
+{n:'البحر',e:'🌊',bg:'#0f4c75,#3282b8',f:'🦈',t:'قدامنا بحر كبير. هنعدّي على الصخور واحدة واحدة. نتنفس الأول!'},
+{n:'صاحب جديد',e:'🤝',bg:'#f09819,#c86f00',f:'🙈',t:'فيه ولد جديد عايز يلعب معاك. ممكن نتكسف، بس نقول مرحبا! نتنفس الأول!'}];
+const EN=['شاطر','كمّل','إنت شجاع','خطوة كمان','قربنا!'];
+let P={s:[]};try{P=JSON.parse(localStorage.getItem('brave1'))||P}catch(e){}
+const save=()=>{try{localStorage.setItem('brave1',JSON.stringify(P))}catch(e){}};
+const tot=()=>P.s.reduce((a,b)=>a+(b||0),0);
+let ac;function snd(f,d=.15){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.15;o.connect(v);v.connect(ac.destination);o.start();v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+const win=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.3),i*140));
+/* voice: plays audio/<key>.mp3 if you added it, otherwise the phone's Arabic voice */
+function say(txt,key){return new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};
+const tts=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.85;u.pitch=1.1;u.onend=u.onerror=f;speechSynthesis.speak(u);setTimeout(f,9000)}catch(e){f()}};
+if(key){try{const a=new Audio('audio/'+key+'.mp3');a.onended=f;a.onerror=()=>{if(!d)tts()};a.play().catch(()=>{if(!d)tts()});return}catch(e){}}tts()})}
+function scr(h,bg){g.style.background='linear-gradient('+(bg||'#1e3c72,#2a5298')+')';g.innerHTML='<div class="scr">'+h+'</div>'}
+function home(){scr(`<div class="big">🧭</div><div class="say">المستكشف الشجاع</div><div class="stars">⭐ ${tot()}</div><button class="btn" id="go">يلا نبدأ</button>`);
+$('go').onclick=()=>{snd(660);map();say('أهلاً يا مستكشف! اختار مغامرتك','hello')}}
+function map(){scr(`<div class="say">اختار مغامرتك ⭐ ${tot()}</div><div class="map">${L.map((l,i)=>`<div class="lv" data-i="${i}"><span>${l.e}</span>${l.n}<div>${'⭐'.repeat(P.s[i]||0)||'·'}</div></div>`).join('')}</div>`);
+document.querySelectorAll('.lv').forEach(e=>e.onclick=()=>intro(+e.dataset.i))}
+function intro(i){const l=L[i];scr(`<div class="big">${l.e}</div><div class="say">${l.t}</div><button class="btn" id="b">يلا نتنفس 🎈</button><button class="btn soft" id="bk">رجوع</button>`,l.bg);
+say(l.t,'l'+i);$('b').onclick=()=>{snd(600);breathe(i)};$('bk').onclick=map}
+function breathe(i){scr('<div class="say" id="bt"></div><div id="bal"></div><div class="say sm">امسك البالون وإنت بتاخد شهيق، وسيبه وإنت بتزفر</div>',L[i].bg);
+const b=$('bal'),bt=$('bt');let hold=false,ph=0,tick=0,ok=0,all=0;
+b.onpointerdown=()=>hold=true;g.onpointerup=g.onpointercancel=()=>hold=false;
+const go=()=>{const inh=ph%2==0;bt.textContent=inh?'شهيق... 🌬️':'زفير... 💨';b.style.transform=inh?'scale(1.8)':'scale(.8)';say(inh?'شهيق':'زفير',inh?'in':'out')};
+go();const iv=setInterval(()=>{tick++;all++;if(hold===(ph%2==0))ok++;
+if(tick%20==0){ph++;if(ph>=6){clearInterval(iv);b.onpointerdown=null;g.onpointerup=g.onpointercancel=null;challenge(i,ok/all>.45);return}go()}},200)}
+function challenge(i,calm){const l=L[i];let k=0;
+scr(`<div class="fear" id="fe">${l.f}</div><div class="me" id="me">🧒</div><div class="stone" id="st">⭐</div><div class="say sm" style="position:absolute;top:2vh">${calm?'برافو! هديت نفسك. يلا نمشي':'مفيش مشكلة، هنجرب سوا'}</div><button class="btn soft" id="no" style="position:absolute;bottom:2vh;right:2vw">مش قادر دلوقتي 🤗</button>`,l.bg);
+const me=$('me'),st=$('st'),fe=$('fe');const pos=j=>({x:78-j*14,y:[55,35,60,40,55][j]});
+const put=(el,p)=>{el.style.left=p.x+'%';el.style.top=p.y+'%'};
+put(me,{x:90,y:60});put(st,pos(0));
+st.onpointerdown=()=>{k++;snd(480+k*90);put(me,pos(k-1));fe.style.fontSize=(22-k*3)+'vh';say(EN[k-1],'e'+(k-1));
+if(k>=5){st.remove();setTimeout(()=>{fe.textContent='😊';win();say('برافو! إنت عديت الخوف','win');setTimeout(()=>res(i,calm,true),2200)},700)}else put(st,pos(k))};
+$('no').onclick=()=>{say('مفيش مشكلة. إنك جربت ده شجاعة. هنجرب تاني بعدين','try');res(i,calm,false)}}
+function res(i,calm,done){const s=1+(calm?1:0)+(done?1:0);P.s[i]=Math.max(P.s[i]||0,s);save();
+scr(`<div class="big">${done?'🏆':'💪'}</div><div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><div class="say">${done?'إنت مستكشف شجاع!':'جربت وده شجاعة! النجمة دي بتاعتك'}</div><button class="btn" id="m">الخريطة</button>`);$('m').onclick=map}
+document.oncontextmenu=e=>e.preventDefault();
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
