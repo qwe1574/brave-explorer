@@ -18,7 +18,25 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Tahoma,Ari
 .lv span{display:block;font-size:11vh}
 #bal{width:30vh;height:30vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9e,#e5383b);transition:transform 4s ease-in-out;box-shadow:0 0 6vh #ff6b6b88}
 .fear{position:absolute;left:4%;top:28%;font-size:22vh;transition:font-size .6s}
-.me{position:absolute;font-size:14vh;margin:-7vh 0 0 -7vh;transition:left .7s,top .7s}
+.me{position:absolute;width:20vh;height:30vh;margin:-23vh 0 0 -10vh;transition:left .7s,top .7s;pointer-events:none;z-index:2}
+.kid{width:100%;height:100%;overflow:visible}
+.kid .all,.kid .body,.kid .al,.kid .ar,.kid .ll,.kid .lr{transform-box:view-box}
+.kid .all{animation:bob 2s ease-in-out infinite}
+.kid .body{transform-origin:50px 100px;transition:transform 4s ease-in-out}
+.kid .al{transform-origin:33px 82px;transition:transform .3s}.kid .ar{transform-origin:67px 82px;transition:transform .3s}
+.kid .ll{transform-origin:42px 112px}.kid .lr{transform-origin:58px 112px}
+.kid .wor,.kid .joy{display:none}
+.worry .wor,.happy .joy{display:inline}.worry .smile,.happy .smile{display:none}
+.walk .all{animation:hop .7s ease-in-out}
+.walk .ll,.walk .ar{animation:swing .35s 2 alternate}.walk .lr,.walk .al{animation:swing .35s 2 alternate-reverse}
+.happy .all{animation:hop .6s ease-in-out infinite}
+.happy .al{transform:rotate(140deg)}.happy .ar{transform:rotate(-140deg)}
+.inh .body{transform:scale(1.14,1.05)}
+.side{position:absolute;bottom:3vh;left:5vw;width:26vh;height:39vh}
+.hero{width:22vh;height:33vh;flex:none}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes hop{50%{transform:translateY(-16px)}}
+@keyframes swing{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
 .stone{position:absolute;font-size:12vh;margin:-6vh 0 0 -6vh;animation:pop .6s infinite alternate}
 @keyframes pop{to{transform:scale(1.18)}}
 #rot{display:none}
@@ -32,6 +50,26 @@ const L=[
 {n:'العاصفة',e:'⛈️',bg:'#2c3e50,#4ca1af',f:'⚡',t:'السما بترعد. الرعد صوت بس، وإنت أقوى منه. نتنفس الأول!'},
 {n:'البحر',e:'🌊',bg:'#0f4c75,#3282b8',f:'🦈',t:'قدامنا بحر كبير. هنعدّي على الصخور واحدة واحدة. نتنفس الأول!'},
 {n:'صاحب جديد',e:'🤝',bg:'#f09819,#c86f00',f:'🙈',t:'فيه ولد جديد عايز يلعب معاك. ممكن نتكسف، بس نقول مرحبا! نتنفس الأول!'}];
+const KID=`<svg class="kid" viewBox="0 0 100 150" aria-hidden="true"><g class="all">
+<g class="ll"><rect x="35" y="108" width="13" height="32" rx="6" fill="#c9b08a"/><ellipse cx="39" cy="141" rx="10" ry="6" fill="#374151"/></g>
+<g class="lr"><rect x="52" y="108" width="13" height="32" rx="6" fill="#c9b08a"/><ellipse cx="61" cy="141" rx="10" ry="6" fill="#374151"/></g>
+<g class="al"><path d="M34 82L22 107" stroke="#7f8796" stroke-width="12" stroke-linecap="round"/><circle cx="20" cy="111" r="6" fill="#d9a27e"/></g>
+<g class="ar"><path d="M66 82L78 107" stroke="#7f8796" stroke-width="12" stroke-linecap="round"/><circle cx="80" cy="111" r="6" fill="#d9a27e"/></g>
+<g class="body"><path d="M31 85Q33 73 50 73Q67 73 69 85L68 114Q50 119 32 114Z" fill="#8c94a3"/><path d="M41 74Q50 82 59 74" fill="none" stroke="#6b7280" stroke-width="3"/></g>
+<circle cx="22" cy="48" r="7" fill="#d9a27e"/><circle cx="78" cy="48" r="7" fill="#d9a27e"/>
+<ellipse cx="50" cy="45" rx="28" ry="30" fill="#e0ab86"/>
+<path d="M22 42Q18 12 50 11Q82 12 78 42Q73 27 62 26Q50 22 38 26Q27 27 22 42Z" fill="#2a1f1a"/>
+<g fill="#2a1f1a"><circle cx="27" cy="27" r="7"/><circle cx="34" cy="19" r="8"/><circle cx="44" cy="14" r="8"/><circle cx="55" cy="13" r="9"/><circle cx="66" cy="18" r="8"/><circle cx="73" cy="27" r="7"/></g>
+<path d="M32 38Q39 35 45 38M55 38Q61 35 68 38" fill="none" stroke="#3b2a20" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="#2b1b12"><ellipse cx="39" cy="46" rx="4" ry="4.5"/><ellipse cx="61" cy="46" rx="4" ry="4.5"/></g>
+<g fill="#fff"><circle cx="40.5" cy="44.5" r="1.4"/><circle cx="62.5" cy="44.5" r="1.4"/></g>
+<path d="M47 54Q50 57 53 54" fill="none" stroke="#b77b5a" stroke-width="2" stroke-linecap="round"/>
+<g fill="#e8857a" opacity=".45"><circle cx="31" cy="56" r="5"/><circle cx="69" cy="56" r="5"/></g>
+<g class="smile"><path d="M38 61Q50 75 62 61Z" fill="#7a2e2e"/><path d="M40 62H60L58 65H42Z" fill="#fff"/></g>
+<ellipse class="wor" cx="50" cy="65" rx="5" ry="4" fill="#7a2e2e"/>
+<g class="joy"><path d="M36 60Q50 80 64 60Z" fill="#7a2e2e"/><path d="M38 61H62L60 65H40Z" fill="#fff"/></g>
+</g></svg>`;
+const mood=(el,m)=>{const k=el.querySelector('.kid');k.setAttribute('class','kid');void k.getBoundingClientRect();k.setAttribute('class','kid '+m)};
 const EN=['شاطر','كمّل','إنت شجاع','خطوة كمان','قربنا!'];
 let P={s:[]};try{P=JSON.parse(localStorage.getItem('brave1'))||P}catch(e){}
 const save=()=>{try{localStorage.setItem('brave1',JSON.stringify(P))}catch(e){}};
@@ -43,28 +81,28 @@ function say(txt,key){return new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()
 const tts=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.85;u.pitch=1.1;u.onend=u.onerror=f;speechSynthesis.speak(u);setTimeout(f,9000)}catch(e){f()}};
 if(key){try{const a=new Audio('audio/'+key+'.mp3');a.onended=f;a.onerror=()=>{if(!d)tts()};a.play().catch(()=>{if(!d)tts()});return}catch(e){}}tts()})}
 function scr(h,bg){g.style.background='linear-gradient('+(bg||'#1e3c72,#2a5298')+')';g.innerHTML='<div class="scr">'+h+'</div>'}
-function home(){scr(`<div class="big">🧭</div><div class="say">المستكشف الشجاع</div><div class="stars">⭐ ${tot()}</div><button class="btn" id="go">يلا نبدأ</button>`);
+function home(){scr(`<div class="hero">${KID}</div><div class="say">المستكشف الشجاع 🧭</div><div class="stars">⭐ ${tot()}</div><button class="btn" id="go">يلا نبدأ</button>`);
 $('go').onclick=()=>{snd(660);map();say('أهلاً يا مستكشف! اختار مغامرتك','hello')}}
 function map(){scr(`<div class="say">اختار مغامرتك ⭐ ${tot()}</div><div class="map">${L.map((l,i)=>`<div class="lv" data-i="${i}"><span>${l.e}</span>${l.n}<div>${'⭐'.repeat(P.s[i]||0)||'·'}</div></div>`).join('')}</div>`);
 document.querySelectorAll('.lv').forEach(e=>e.onclick=()=>intro(+e.dataset.i))}
 function intro(i){const l=L[i];scr(`<div class="big">${l.e}</div><div class="say">${l.t}</div><button class="btn" id="b">يلا نتنفس 🎈</button><button class="btn soft" id="bk">رجوع</button>`,l.bg);
 say(l.t,'l'+i);$('b').onclick=()=>{snd(600);breathe(i)};$('bk').onclick=map}
-function breathe(i){scr('<div class="say" id="bt"></div><div id="bal"></div><div class="say sm">امسك البالون وإنت بتاخد شهيق، وسيبه وإنت بتزفر</div>',L[i].bg);
+function breathe(i){scr('<div class="say" id="bt"></div><div id="bal"></div><div class="say sm">امسك البالون وإنت بتاخد شهيق، وسيبه وإنت بتزفر</div><div class="side" id="sd">'+KID+'</div>',L[i].bg);
 const b=$('bal'),bt=$('bt');let hold=false,ph=0,tick=0,ok=0,all=0;
 b.onpointerdown=()=>hold=true;g.onpointerup=g.onpointercancel=()=>hold=false;
-const go=()=>{const inh=ph%2==0;bt.textContent=inh?'شهيق... 🌬️':'زفير... 💨';b.style.transform=inh?'scale(1.8)':'scale(.8)';say(inh?'شهيق':'زفير',inh?'in':'out')};
+const go=()=>{const inh=ph%2==0;bt.textContent=inh?'شهيق... 🌬️':'زفير... 💨';b.style.transform=inh?'scale(1.8)':'scale(.8)';say(inh?'شهيق':'زفير',inh?'in':'out');mood($('sd'),'');requestAnimationFrame(()=>$('sd')&&$('sd').querySelector('.kid').classList.toggle('inh',inh))};
 go();const iv=setInterval(()=>{tick++;all++;if(hold===(ph%2==0))ok++;
 if(tick%20==0){ph++;if(ph>=6){clearInterval(iv);b.onpointerdown=null;g.onpointerup=g.onpointercancel=null;challenge(i,ok/all>.45);return}go()}},200)}
 function challenge(i,calm){const l=L[i];let k=0;
-scr(`<div class="fear" id="fe">${l.f}</div><div class="me" id="me">🧒</div><div class="stone" id="st">⭐</div><div class="say sm" style="position:absolute;top:2vh">${calm?'برافو! هديت نفسك. يلا نمشي':'مفيش مشكلة، هنجرب سوا'}</div><button class="btn soft" id="no" style="position:absolute;bottom:2vh;right:2vw">مش قادر دلوقتي 🤗</button>`,l.bg);
+scr(`<div class="fear" id="fe">${l.f}</div><div class="me" id="me">${KID}</div><div class="stone" id="st">⭐</div><div class="say sm" style="position:absolute;top:2vh">${calm?'برافو! هديت نفسك. يلا نمشي':'مفيش مشكلة، هنجرب سوا'}</div><button class="btn soft" id="no" style="position:absolute;bottom:2vh;right:2vw">مش قادر دلوقتي 🤗</button>`,l.bg);
 const me=$('me'),st=$('st'),fe=$('fe');const pos=j=>({x:78-j*14,y:[55,35,60,40,55][j]});
 const put=(el,p)=>{el.style.left=p.x+'%';el.style.top=p.y+'%'};
-put(me,{x:90,y:60});put(st,pos(0));
-st.onpointerdown=()=>{k++;snd(480+k*90);put(me,pos(k-1));fe.style.fontSize=(22-k*3)+'vh';say(EN[k-1],'e'+(k-1));
-if(k>=5){st.remove();setTimeout(()=>{fe.textContent='😊';win();say('برافو! إنت عديت الخوف','win');setTimeout(()=>res(i,calm,true),2200)},700)}else put(st,pos(k))};
+put(me,{x:90,y:60});put(st,pos(0));mood(me,'worry');
+st.onpointerdown=()=>{k++;snd(480+k*90);put(me,pos(k-1));mood(me,k<3?'walk worry':'walk');fe.style.fontSize=(22-k*3)+'vh';say(EN[k-1],'e'+(k-1));
+if(k>=5){st.remove();setTimeout(()=>{fe.textContent='😊';mood(me,'happy');win();say('برافو! إنت عديت الخوف','win');setTimeout(()=>res(i,calm,true),2200)},700)}else put(st,pos(k))};
 $('no').onclick=()=>{say('مفيش مشكلة. إنك جربت ده شجاعة. هنجرب تاني بعدين','try');res(i,calm,false)}}
 function res(i,calm,done){const s=1+(calm?1:0)+(done?1:0);P.s[i]=Math.max(P.s[i]||0,s);save();
-scr(`<div class="big">${done?'🏆':'💪'}</div><div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><div class="say">${done?'إنت مستكشف شجاع!':'جربت وده شجاعة! النجمة دي بتاعتك'}</div><button class="btn" id="m">الخريطة</button>`);$('m').onclick=map}
+scr(`<div class="hero">${KID}</div><div class="stars">${'⭐'.repeat(s)}${'☆'.repeat(3-s)}</div><div class="say">${done?'إنت مستكشف شجاع! 🏆':'جربت وده شجاعة! النجمة دي بتاعتك'}</div><button class="btn" id="m">الخريطة</button>`);if(done)mood(g,'happy');$('m').onclick=map}
 document.oncontextmenu=e=>e.preventDefault();
 home();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
